@@ -7,6 +7,8 @@ services:
     image: ghcr.io/orangecoding/fredy
     environment:
       - NODE_ENV=production
+      - FREDY_BOOTSTRAP_ADMIN_USERNAME=admin
+      - FREDY_BOOTSTRAP_ADMIN_PASSWORD=${FREDY_BOOTSTRAP_ADMIN_PASSWORD}
     volumes:
       - ./conf:/conf
       - ./db:/db

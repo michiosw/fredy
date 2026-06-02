@@ -84,6 +84,8 @@ You can try out Fredy here: [Fredy Demo](https://fredy-demo.orange-coding.net/)
 docker run -d --name fredy \
   -v fredy_conf:/conf \
   -v fredy_db:/db \
+  -e FREDY_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e FREDY_BOOTSTRAP_ADMIN_PASSWORD='change-this-to-a-long-random-password' \
   -p 9998:9998 \
   ghcr.io/orangecoding/fredy:master
 ```
@@ -107,13 +109,32 @@ yarn run start:frontend  # in another terminal
 
 👉 Open <http://localhost:9998>
 
+### Production Login
+
+Fredy does not create an `admin/admin` account. On a fresh database, set these environment variables before the first start:
+
+``` bash
+FREDY_BOOTSTRAP_ADMIN_USERNAME=admin
+FREDY_BOOTSTRAP_ADMIN_PASSWORD=<long-random-password>
+```
+
+The password must be at least 12 characters and cannot be `admin`. Existing users are left unchanged.
+
+### Coolify
+
+Deploy Fredy as a Dockerfile application.
+
+- Port: `9998`
+- Persistent volume: `/db`
+- Persistent volume: `/conf`
+- Environment: `NODE_ENV=production`
+- Environment: `FREDY_BOOTSTRAP_ADMIN_USERNAME=admin`
+- Environment: `FREDY_BOOTSTRAP_ADMIN_PASSWORD=<long-random-password>`
+- Domain: point your subdomain to Coolify, then set that domain on the application.
+
 ### With Unraid
 
 Should you use [Unraid](https://unraid.net/), you can now install Fredy from the community store :)
-
-**Default Login:**
-- Username: `admin`
-- Password: `admin`
 
 ------------------------------------------------------------------------
 
